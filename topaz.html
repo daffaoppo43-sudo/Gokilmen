@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPAZ — Top Up Game Cepat & Aman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #0A0D1C;
+  --bg-soft: #12172E;
+  --surface: #171D38;
+  --surface-2: #1E2545;
+  --line: rgba(237,239,247,0.08);
+  --text: #EDEFF7;
+  --muted: #8B90AC;
+  --gold: #F2B705;
+  --gold-dim: #7A620A;
+  --violet: #7C5CFC;
+  --cyan: #38E1C6;
+  --danger: #FF6B6B;
+  --radius: 14px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+
+h1,h2,h3, .display{
+  font-family: 'Rajdhani', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.mono{ font-family:'JetBrains Mono', monospace; }
+
+a{ color:inherit; text-decoration:none; }
+
+::selection{ background: var(--gold); color:#0A0D1C; }
+
+:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.wrap{
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- background texture ---------- */
+.bg-glow{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(700px 500px at 85% -10%, rgba(124,92,252,0.25), transparent 60%),
+    radial-gradient(600px 480px at -10% 20%, rgba(56,225,198,0.14), transparent 60%),
+    var(--bg);
+}
+
+/* ---------- header ---------- */
+header{
+  position: sticky;
+  top:0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  background: rgba(10,13,28,0.72);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Rajdhani', sans-serif;
+  font-weight:700;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+
+.logo .gem{
+  width: 22px; height: 22px;
+  background: linear-gradient(135deg, var(--gold), #FFE59A);
+  clip-path: polygon(50% 0%, 100% 38%, 80% 100%, 20% 100%, 0% 38%);
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap: 34px;
+}
+
+nav ul a{
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color .2s ease;
+}
+nav ul a:hover{ color: var(--text); }
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor:pointer;
+  border: none;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn-small{ padding: 10px 16px; font-size: 13px; }
+.btn-primary{
+  background: linear-gradient(135deg, var(--gold), #D89A02);
+  color: #17130A;
+  box-shadow: 0 8px 24px -8px rgba(242,183,5,0.55);
+}
+.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(242,183,5,0.7); }
+.btn-primary:disabled{ opacity:0.5; cursor:not-allowed; transform:none; box-shadow:none; }
+.btn-ghost{
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover{ border-color: rgba(237,239,247,0.3); }
+
+/* ---------- hero ---------- */
+.hero{ padding: 96px 0 80px; position: relative; }
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items:center;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight:600;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform:uppercase;
+  padding: 7px 14px;
+  border: 1px solid rgba(242,183,5,0.35);
+  border-radius: 999px;
+  background: rgba(242,183,5,0.06);
+}
+.eyebrow .dot{
+  width:6px; height:6px; border-radius:50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242,183,5,0.25);
+}
+
+.hero h1{ font-size: 58px; line-height: 0.98; font-weight: 700; margin: 22px 0 20px; }
+.hero h1 .accent{
+  background: linear-gradient(90deg, var(--gold), #FFE59A 60%, var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p.lead{ color: var(--muted); font-size: 17px; max-width: 480px; margin-bottom: 32px; }
+.hero-actions{ display:flex; gap:14px; margin-bottom: 40px; }
+
+.trust-row{ display:flex; gap: 28px; flex-wrap: wrap; }
+.trust-item{ display:flex; flex-direction:column; gap:2px; }
+.trust-item .num{ font-family:'JetBrains Mono', monospace; font-size: 20px; font-weight:700; color: var(--text); }
+.trust-item .lbl{ font-size: 12px; color: var(--muted); }
+
+/* ---- signature: stacked game cards ---- */
+.card-stack{ position: relative; height: 420px; display:flex; align-items:center; justify-content:center; }
+.gcard{
+  position:absolute;
+  width: 230px; height: 300px;
+  border-radius: 20px;
+  padding: 22px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+}
+.gcard:hover{ transform: translateY(-14px) rotate(0deg) !important; box-shadow: 0 40px 70px -18px rgba(0,0,0,0.7); }
+.gcard .tag{ font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(237,239,247,0.7); font-weight:700; }
+.gcard .gname{ font-family:'Rajdhani',sans-serif; font-size: 26px; font-weight: 700; line-height:1.05; }
+.gcard .gid{ font-family:'JetBrains Mono', monospace; font-size: 11px; color: rgba(237,239,247,0.55); }
+
+.card-1{ background: linear-gradient(160deg, #4B33C9, #24184F); transform: translateX(-120px) rotate(-9deg); z-index:1; }
+.card-2{ background: linear-gradient(160deg, #0F8F79, #0A3D35); transform: translateX(0px) rotate(-1deg); z-index:3; }
+.card-3{ background: linear-gradient(160deg, #B03A3A, #4A1414); transform: translateX(120px) rotate(9deg); z-index:2; }
+
+/* ---------- marquee ---------- */
+.marquee-wrap{
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 16px 0;
+  overflow: hidden;
+}
+.marquee{
+  display:flex; gap: 60px; white-space: nowrap;
+  animation: scroll 26s linear infinite;
+  width: max-content;
+}
+.marquee span{ font-family:'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); display:flex; align-items:center; gap:10px; }
+.marquee span b{ color: var(--gold); font-weight:600; }
+@keyframes scroll{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce){ .marquee{ animation: none; } }
+
+/* ---------- section heading ---------- */
+.section{ padding: 96px 0; }
+.section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap: 24px; margin-bottom: 44px; }
+.section-head h2{ font-size: 36px; font-weight:700; }
+.section-head p{ color: var(--muted); max-width: 360px; font-size: 14.5px; }
+
+/* ---------- game grid ---------- */
+.game-grid{ display:grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.game-tile{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  text-align:center;
+  cursor:pointer;
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.game-tile:hover, .game-tile.active{ border-color: var(--gold); background: var(--surface-2); transform: translateY(-4px); }
+.game-tile .icon{
+  width: 46px; height:46px; border-radius: 12px; margin: 0 auto 10px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Rajdhani',sans-serif; font-weight:700; font-size: 15px; color:#0A0D1C;
+}
+.game-tile .gname{ font-size:12.5px; font-weight:600; }
+.game-tile .gpub{ font-size: 10.5px; color: var(--muted); margin-top:2px; }
+
+/* ---------- order panel ---------- */
+.order-panel{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.steps{ display:flex; flex-direction:column; gap: 22px; }
+.step{ display:flex; gap:16px; }
+.step .n{
+  font-family:'JetBrains Mono', monospace; font-weight:600; font-size: 13px; color: var(--gold);
+  width: 30px; height:30px; border: 1px solid rgba(242,183,5,0.4); border-radius: 50%;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.step h3{ font-size: 15px; font-weight:700; text-transform:none; letter-spacing:0; margin-bottom:4px; }
+.step p{ font-size: 13.5px; color: var(--muted); }
+
+.order-form label{
+  display:block; font-size: 12px; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.06em; color: var(--muted); margin-bottom:8px;
+}
+.field{ margin-bottom: 20px; }
+.field-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+select, input[type="text"]{
+  width:100%; background: var(--bg-soft); border: 1px solid var(--line); color: var(--text);
+  padding: 13px 14px; border-radius: 10px; font-family: inherit; font-size: 14px;
+}
+select:focus, input:focus{ border-color: var(--gold); }
+
+.nominal-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.nominal{
+  border: 1px solid var(--line); background: var(--bg-soft); border-radius: 10px;
+  padding: 12px 8px; text-align:center; cursor:pointer; font-size: 12.5px;
+  transition: border-color .2s ease, background .2s ease; position:relative;
+}
+.nominal .amt{ font-weight:700; font-size:13.5px; }
+.nominal .price{ color: var(--muted); font-family:'JetBrains Mono', monospace; font-size: 11px; margin-top:3px; }
+.nominal:hover{ border-color: rgba(242,183,5,0.5); }
+.nominal.active{ border-color: var(--gold); background: rgba(242,183,5,0.08); }
+
+.custom-nominal{ display:grid; grid-template-columns: 1.3fr 1fr auto; gap:8px; margin-bottom: 24px; }
+.custom-nominal input{ padding: 11px 12px; font-size:13px; }
+
+.pay-tabs{ display:flex; gap:8px; margin-bottom: 16px; }
+.pay-tab{
+  flex:1; padding: 11px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg-soft); color: var(--muted); font-weight:700; font-size: 13px; cursor:pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.pay-tab.active{ border-color: var(--gold); color: var(--text); background: rgba(242,183,5,0.08); }
+
+.pay-panel{ margin-bottom: 20px; }
+.pay-panel.hidden{ display:none; }
+
+.ewallet-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.ewallet-opt{
+  display:flex; align-items:center; gap:10px;
+  border: 1px solid var(--line); background: var(--bg-soft); border-radius: 10px;
+  padding: 12px; cursor:pointer; transition: border-color .2s ease, background .2s ease;
+}
+.ewallet-opt:hover{ border-color: rgba(242,183,5,0.5); }
+.ewallet-opt.active{ border-color: var(--gold); background: rgba(242,183,5,0.08); }
+.ewallet-opt .badge{
+  width: 34px; height:34px; border-radius:8px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; color:#0A0D1C;
+}
+.ewallet-opt .ename{ font-size: 13px; font-weight:600; }
+
+.order-total{
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top: 18px; border-top: 1px dashed var(--line); margin-bottom: 18px;
+}
+.order-total .lbl{ font-size:12.5px; color:var(--muted); }
+.order-total .val{ font-family:'JetBrains Mono', monospace; font-weight:700; font-size: 20px; color: var(--gold); }
+
+.form-note{ font-size: 12px; color: var(--muted); margin-top: 12px; text-align:center; min-height:16px; }
+.form-note.error{ color: var(--danger); }
+.form-note.success{ color: var(--cyan); }
+
+/* ---------- why us ---------- */
+.why-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.why-card{ background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; }
+.why-card .ico{
+  width:42px; height:42px; border-radius:10px; background: rgba(124,92,252,0.15); color: var(--violet);
+  display:flex; align-items:center; justify-content:center; margin-bottom: 16px; font-size: 18px;
+}
+.why-card h3{ font-size:16px; font-weight:700; text-transform:none; letter-spacing:0; margin-bottom:8px; }
+.why-card p{ font-size:13px; color: var(--muted); }
+
+/* ---------- admin panel ---------- */
+.admin-panel{
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; max-width: 640px;
+}
+.admin-list{ display:flex; flex-direction:column; gap:10px; margin-bottom: 20px; }
+.admin-row{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+}
+.admin-row .info{ display:flex; flex-direction:column; }
+.admin-row .info .lname{ font-size:13.5px; font-weight:600; }
+.admin-row .info .lprice{ font-family:'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+.admin-row .remove{
+  background:none; border:1px solid var(--line); color: var(--danger); border-radius:8px;
+  width:28px; height:28px; cursor:pointer; font-size:14px; line-height:1;
+}
+.admin-row .remove:hover{ border-color: var(--danger); }
+.admin-add{ display:grid; grid-template-columns: 1.3fr 1fr auto; gap:8px; margin-bottom: 16px; }
+.admin-add input{ padding: 11px 12px; font-size:13px; }
+code{ background: var(--bg-soft); padding: 2px 6px; border-radius:4px; font-family:'JetBrains Mono', monospace; }
+
+/* ---------- footer ---------- */
+footer{ border-top: 1px solid var(--line); padding: 52px 0 32px; background: var(--bg-soft); }
+.footer-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+footer p{ color: var(--muted); font-size: 13.5px; }
+footer h4{
+  font-size: 12px; text-transform:uppercase; letter-spacing:0.08em; color: var(--text);
+  margin-bottom: 14px; font-family:'Plus Jakarta Sans', sans-serif; font-weight:700;
+}
+footer ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+footer ul a{ font-size:13.5px; color:var(--muted); }
+footer ul a:hover{ color: var(--text); }
+.footer-bottom{
+  border-top: 1px solid var(--line); padding-top: 22px;
+  display:flex; justify-content:space-between; font-size:12.5px; color: var(--muted);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  .card-stack{ height: 340px; margin-top: 20px; }
+  .game-grid{ grid-template-columns: repeat(3, 1fr); }
+  .order-panel{ grid-template-columns: 1fr; }
+  .why-grid{ grid-template-columns: repeat(2, 1fr); }
+  .footer-grid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px){
+  nav ul{ display:none; }
+  .hero h1{ font-size: 40px; }
+  .game-grid{ grid-template-columns: repeat(2, 1fr); }
+  .why-grid{ grid-template-columns: 1fr; }
+  .footer-grid{ grid-template-columns: 1fr; }
+  .hero-actions{ flex-wrap:wrap; }
+  .field-row, .custom-nominal, .admin-add{ grid-template-columns: 1fr; }
+  .ewallet-grid{ grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="gem"></span> TOPAZ</div>
+    <ul>
+      <li><a href="#games">Game</a></li>
+      <li><a href="#order">Top Up</a></li>
+      <li><a href="#why">Kenapa Topaz</a></li>
+      <li><a href="#admin">Kelola Harga</a></li>
+    </ul>
+    <a href="#order" class="btn btn-primary">Top Up Sekarang</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Proses di bawah 2 menit</span>
+      <h1>Isi ulang <span class="accent">diamond</span>,<br> lanjut main.</h1>
+      <p class="lead">Top up Mobile Legends, Free Fire, Roblox, dan game favoritmu lainnya. Bayar pakai e-wallet atau kartu debit, item masuk otomatis.</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-primary">Mulai Top Up →</a>
+        <a href="#games" class="btn btn-ghost">Lihat Semua Game</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item"><span class="num mono">2.1jt+</span><span class="lbl">Transaksi selesai</span></div>
+        <div class="trust-item"><span class="num mono">18</span><span class="lbl">Game tersedia</span></div>
+        <div class="trust-item"><span class="num mono">99.8%</span><span class="lbl">Sukses otomatis</span></div>
+        <div class="trust-item"><span class="num mono">24/7</span><span class="lbl">Live chat support</span></div>
+      </div>
+    </div>
+
+    <div class="card-stack">
+      <div class="gcard card-1">
+        <div class="tag">MOBA · MOONTON</div>
+        <div><div class="gname">Mobile<br>Legends</div><div class="gid mono">ID: 128 819 204</div></div>
+        <div class="tag">💎 x 278</div>
+      </div>
+      <div class="gcard card-2">
+        <div class="tag">BATTLE ROYALE · GARENA</div>
+        <div><div class="gname">Free<br>Fire</div><div class="gid mono">ID: 991 442 018</div></div>
+        <div class="tag">💎 x 520</div>
+      </div>
+      <div class="gcard card-3">
+        <div class="tag">SANDBOX · ROBLOX CORP</div>
+        <div><div class="gname">Roblox</div><div class="gid mono">User: kelanaputra</div></div>
+        <div class="tag">🟡 x 800</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee"></div>
+</div>
+
+<section class="section" id="games">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pilih Game Kamu</h2>
+      <p>Semua item terverifikasi langsung ke sistem publisher, tanpa perantara pihak ketiga.</p>
+    </div>
+    <div class="game-grid" id="gameGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <div class="wrap">
+    <div class="order-panel">
+
+      <div class="steps">
+        <span class="eyebrow"><span class="dot"></span> Cara Top Up</span>
+        <h2 style="font-size:28px; margin:16px 0 6px;">Empat langkah, selesai</h2>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:10px;">Tidak perlu install aplikasi tambahan. Semua dilakukan dari halaman ini.</p>
+
+        <div class="step">
+          <div class="n mono">1</div>
+          <div><h3>Isi data akun game</h3><p>Masukkan nama dan ID sesuai akun yang mau di-top up.</p></div>
+        </div>
+        <div class="step">
+          <div class="n mono">2</div>
+          <div><h3>Pilih nominal top up</h3><p>Tersedia paket siap pakai, atau buat nominal custom milikmu sendiri.</p></div>
+        </div>
+        <div class="step">
+          <div class="n mono">3</div>
+          <div><h3>Pilih metode pembayaran</h3><p>E-wallet (GoPay, OVO, DANA, ShopeePay) atau kartu debit/kredit.</p></div>
+        </div>
+        <div class="step">
+          <div class="n mono">4</div>
+          <div><h3>Bayar &amp; item masuk otomatis</h3><p>Setelah pembayaran dikonfirmasi, item langsung dikirim ke akun.</p></div>
+        </div>
+      </div>
+
+      <div class="order-form">
+
+        <div class="field">
+          <label for="gameSelect">Pilih Game</label>
+          <select id="gameSelect"></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="userName">Nama</label>
+            <input type="text" id="userName" placeholder="Nama pemain">
+          </div>
+          <div class="field">
+            <label for="userId">ID</label>
+            <input type="text" id="userId" placeholder="Contoh: 128819204 (2381)">
+          </div>
+        </div>
+
+        <label>Pilih Nominal</label>
+        <div class="nominal-grid" id="nominalGrid"></div>
+
+        <div class="custom-nominal">
+          <input type="text" id="customLabel" placeholder="Label (mis. 1000 💎)">
+          <input type="text" id="customPrice" placeholder="Harga (Rp)" inputmode="numeric">
+          <button type="button" class="btn btn-ghost btn-small" id="addCustomBtn">+ Tambah</button>
+        </div>
+
+        <label>Metode Pembayaran</label>
+        <div class="pay-tabs">
+          <button type="button" class="pay-tab active" data-tab="ewallet">E-Wallet</button>
+          <button type="button" class="pay-tab" data-tab="card">Kartu Debit / Kredit</button>
+        </div>
+
+        <div class="pay-panel" id="panel-ewallet">
+          <div class="ewallet-grid" id="ewalletGrid"></div>
+        </div>
+
+        <div class="pay-panel hidden" id="panel-card">
+          <div class="field">
+            <label for="cardNumber">Nomor Kartu</label>
+            <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cardExpiry">Berlaku Hingga</label>
+              <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="field">
+              <label for="cardCvv">CVV</label>
+              <input type="text" id="cardCvv" placeholder="123" inputmode="numeric" maxlength="3">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cardName">Nama Pemilik Kartu</label>
+            <input type="text" id="cardName" placeholder="Sesuai kartu">
+          </div>
+        </div>
+
+        <div class="order-total">
+          <span class="lbl">Total Bayar</span>
+          <span class="val mono" id="totalPrice">Rp 0</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" id="payBtn">Bayar Sekarang</button>
+        <p class="form-note" id="formNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kenapa Pakai Topaz</h2>
+      <p>Dibangun untuk gamer yang tidak mau ribet dan tidak mau menunggu lama.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="ico">⚡</div><h3>Proses Instan</h3><p>Sistem otomatis mengirim item ke akun dalam hitungan detik setelah pembayaran masuk.</p></div>
+      <div class="why-card"><div class="ico">🔒</div><h3>Aman &amp; Resmi</h3><p>Kami bekerja sama langsung dengan jalur resmi publisher, bukan akun pihak ketiga.</p></div>
+      <div class="why-card"><div class="ico">💳</div><h3>Banyak Metode Bayar</h3><p>QRIS, e-wallet, kartu debit, sampai transfer bank — pilih yang paling nyaman.</p></div>
+      <div class="why-card"><div class="ico">🎧</div><h3>Live Chat 24/7</h3><p>Tim support siap bantu kalau transaksi kamu butuh dicek lebih lanjut.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="admin">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kelola Harga &amp; Nominal</h2>
+      <p>Sesuaikan sendiri daftar nominal dan harga untuk tiap game. Perubahan langsung terlihat di panel top up.</p>
+    </div>
+
+    <div class="admin-panel">
+      <div class="field">
+        <label for="adminGameSelect">Game</label>
+        <select id="adminGameSelect"></select>
+      </div>
+      <div class="admin-list" id="adminList"></div>
+      <div class="admin-add">
+        <input type="text" id="adminLabel" placeholder="Label nominal (mis. 172 💎)">
+        <input type="text" id="adminPrice" placeholder="Harga (Rp)" inputmode="numeric">
+        <button type="button" class="btn btn-primary btn-small" id="adminAddBtn">Simpan Nominal</button>
+      </div>
+      <p class="form-note">Catatan: perubahan di sini berlaku selama halaman terbuka. Untuk permanen, edit langsung objek <code>PRICE_CONFIG</code> di file script.js.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;"><span class="gem"></span> TOPAZ</div>
+        <p>Platform top up game terpercaya untuk semua kalangan gamer di Indonesia.</p>
+      </div>
+      <div>
+        <h4>Produk</h4>
+        <ul><li><a href="#games">Semua Game</a></li><li><a href="#order">Top Up</a></li><li><a href="#">Voucher</a></li></ul>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <ul><li><a href="#">Cek Transaksi</a></li><li><a href="#">Hubungi Kami</a></li></ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul><li><a href="#">Tentang Kami</a></li><li><a href="#">Syarat &amp; Ketentuan</a></li><li><a href="#">Privasi</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Topaz. Semua hak dilindungi.</span>
+      <span>Dibuat untuk gamer, oleh gamer.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ======================================================================
+   TOPAZ — script.js
+   Semua data yang bisa kamu sesuaikan ada di PRICE_CONFIG dan EWALLETS
+   di bagian paling atas file ini. Tinggal ubah nama, label, atau harga.
+   ====================================================================== */
+
+// Daftar game + warna badge (color1/color2 dipakai untuk gradient ikon)
+const GAMES = [
+  { name:"Mobile Legends",      pub:"Moonton",       color1:"#7C5CFC", color2:"#4B33C9" },
+  { name:"Free Fire",           pub:"Garena",        color1:"#38E1C6", color2:"#0F8F79" },
+  { name:"Roblox",              pub:"Roblox Corp",   color1:"#F2B705", color2:"#B03A3A" },
+  { name:"PUBG Mobile",         pub:"Krafton",       color1:"#E8A33D", color2:"#8A5A12" },
+  { name:"Genshin Impact",      pub:"HoYoverse",     color1:"#6FB1E8", color2:"#2A5C8A" },
+  { name:"Valorant",            pub:"Riot Games",    color1:"#FF4655", color2:"#8A1620" },
+  { name:"Call of Duty Mobile", pub:"Activision",    color1:"#8B90AC", color2:"#2A2E45" },
+  { name:"Honkai Star Rail",    pub:"HoYoverse",     color1:"#D98CE0", color2:"#5A2E7A" },
+  { name:"eFootball",           pub:"Konami",        color1:"#38E1C6", color2:"#0A3D35" },
+  { name:"Zepeto",              pub:"Naver Z",       color1:"#F2B705", color2:"#7A620A" },
+  { name:"Point Blank",         pub:"Zepetto Games", color1:"#7C5CFC", color2:"#24184F" },
+  { name:"Arena of Valor",      pub:"Tencent",       color1:"#FF6B6B", color2:"#7A1414" }
+];
+
+// ---- SESUAIKAN DI SINI: variasi nominal & harga per game -------------
+// Format: "Nama Game": [ { label: "teks yang tampil", price: angka }, ... ]
+const PRICE_CONFIG = {
+  "Mobile Legends": [
+    { label:"86 💎",  price:22000 },
+    { label:"172 💎", price:44000 },
+    { label:"257 💎", price:66000 },
+    { label:"344 💎", price:88000 },
+    { label:"429 💎", price:110000 },
+    { label:"600 💎", price:150000 }
+  ],
+  "Free Fire": [
+    { label:"70 💎",  price:15500 },
+    { label:"140 💎", price:31000 },
+    { label:"210 💎", price:46500 },
+    { label:"355 💎", price:77000 },
+    { label:"720 💎", price:154000 },
+    { label:"1450 💎", price:308000 }
+  ],
+  "Roblox": [
+    { label:"80 🟡",  price:15000 },
+    { label:"400 🟡", price:58000 },
+    { label:"800 🟡", price:110000 },
+    { label:"1700 🟡", price:220000 },
+    { label:"4500 🟡", price:550000 }
+  ],
+  "PUBG Mobile": [
+    { label:"60 UC",  price:14000 },
+    { label:"325 UC", price:70000 },
+    { label:"660 UC", price:140000 },
+    { label:"1800 UC", price:350000 }
+  ],
+  "Genshin Impact": [
+    { label:"60 ⚡",  price:16000 },
+    { label:"330 ⚡", price:79000 },
+    { label:"1090 ⚡", price:249000 },
+    { label:"2240 ⚡", price:479000 }
+  ],
+  "Valorant": [
+    { label:"475 VP",  price:68000 },
+    { label:"1000 VP", price:135000 },
+    { label:"2050 VP", price:270000 }
+  ]
+};
+// Game yang belum ada di PRICE_CONFIG otomatis pakai daftar default ini
+const DEFAULT_NOMINALS = [
+  { label:"Paket Kecil",   price:20000 },
+  { label:"Paket Sedang",  price:50000 },
+  { label:"Paket Besar",   price:100000 }
+];
+
+// ---- SESUAIKAN DI SINI: daftar e-wallet yang diterima -----------------
+const EWALLETS = [
+  { id:"gopay",     name:"GoPay",      color1:"#00AA5B", color2:"#00733E" },
+  { id:"ovo",        name:"OVO",        color1:"#4C2A86", color2:"#2D1750" },
+  { id:"dana",       name:"DANA",       color1:"#118EEA", color2:"#0A5FA0" },
+  { id:"shopeepay",  name:"ShopeePay",  color1:"#EE4D2D", color2:"#A5311C" }
+];
+
+// ---- state runtime (in-memory, reset saat halaman dimuat ulang) -------
+let priceConfig = JSON.parse(JSON.stringify(PRICE_CONFIG));
+let currentGame = GAMES[0].name;
+let selectedNominal = null;
+let selectedEwallet = EWALLETS[0].id;
+let activePayTab = "ewallet";
+
+/* ---------------------- helper ---------------------- */
+function rupiah(n){ return "Rp " + n.toLocaleString('id-ID'); }
+function initials(name){ return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+function getNominals(game){ return priceConfig[game] || DEFAULT_NOMINALS; }
+
+/* ---------------------- render: game grid + select ---------------------- */
+function renderGameChoices(){
+  const grid = document.getElementById('gameGrid');
+  const select = document.getElementById('gameSelect');
+  const adminSelect = document.getElementById('adminGameSelect');
+  grid.innerHTML = '';
+  select.innerHTML = '';
+  adminSelect.innerHTML = '';
+
+  GAMES.forEach((g, i) => {
+    // tile di section "games"
+    const tile = document.createElement('div');
+    tile.className = 'game-tile' + (g.name === currentGame ? ' active' : '');
+    tile.innerHTML = `
+      <div class="icon" style="background:linear-gradient(135deg, ${g.color1}, ${g.color2});">${initials(g.name)}</div>
+      <div class="gname">${g.name}</div>
+      <div class="gpub">${g.pub}</div>
+    `;
+    tile.addEventListener('click', () => setCurrentGame(g.name));
+    grid.appendChild(tile);
+
+    // opsi di select form
+    const opt = document.createElement('option');
+    opt.value = g.name; opt.textContent = g.name;
+    select.appendChild(opt);
+
+    // opsi di select admin
+    const opt2 = document.createElement('option');
+    opt2.value = g.name; opt2.textContent = g.name;
+    adminSelect.appendChild(opt2);
+  });
+
+  select.value = currentGame;
+  adminSelect.value = currentGame;
+}
+
+function setCurrentGame(name){
+  currentGame = name;
+  selectedNominal = null;
+  document.getElementById('gameSelect').value = name;
+  document.getElementById('adminGameSelect').value = name;
+  document.querySelectorAll('.game-tile').forEach(t => {
+    t.classList.toggle('active', t.querySelector('.gname').textContent === name);
+  });
+  renderNominals();
+  renderAdminList();
+  updateTotal();
+}
+
+/* ---------------------- render: nominal grid ---------------------- */
+function renderNominals(){
+  const grid = document.getElementById('nominalGrid');
+  grid.innerHTML = '';
+  const list = getNominals(currentGame);
+
+  list.forEach((n, i) => {
+    const el = document.createElement('div');
+    el.className = 'nominal';
+    el.innerHTML = `<div class="amt">${n.label}</div><div class="price mono">${rupiah(n.price)}</div>`;
+    el.addEventListener('click', () => {
+      selectedNominal = n;
+      document.querySelectorAll('.nominal').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      updateTotal();
+    });
+    grid.appendChild(el);
+    if (i === 0 && !selectedNominal){ selectedNominal = n; el.classList.add('active'); }
+  });
+  updateTotal();
+}
+
+/* ---------------------- custom nominal (ditambahkan user sendiri) ---------------------- */
+document.getElementById('addCustomBtn').addEventListener('click', () => {
+  const labelInput = document.getElementById('customLabel');
+  const priceInput = document.getElementById('customPrice');
+  const label = labelInput.value.trim();
+  const price = parseInt(priceInput.value.replace(/\D/g,''), 10);
+
+  if (!label || !price){
+    showNote('Isi label dan harga nominal custom terlebih dahulu.', 'error');
+    return;
+  }
+  if (!priceConfig[currentGame]) priceConfig[currentGame] = JSON.parse(JSON.stringify(getNominals(currentGame)));
+  priceConfig[currentGame].push({ label, price });
+  labelInput.value = ''; priceInput.value = '';
+  renderNominals();
+  renderAdminList();
+  showNote('Nominal custom ditambahkan.', 'success');
+});
+
+/* ---------------------- e-wallet grid ---------------------- */
+function renderEwallets(){
+  const grid = document.getElementById('ewalletGrid');
+  grid.innerHTML = '';
+  EWALLETS.forEach(w => {
+    const el = document.createElement('div');
+    el.className = 'ewallet-opt' + (w.id === selectedEwallet ? ' active' : '');
+    el.innerHTML = `
+      <div class="badge" style="background:linear-gradient(135deg, ${w.color1}, ${w.color2});">${initials(w.name)}</div>
+      <div class="ename">${w.name}</div>
+    `;
+    el.addEventListener('click', () => {
+      selectedEwallet = w.id;
+      document.querySelectorAll('.ewallet-opt').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    });
+    grid.appendChild(el);
+  });
+}
+
+/* ---------------------- payment tabs ---------------------- */
+document.querySelectorAll('.pay-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    activePayTab = tab.dataset.tab;
+    document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-ewallet').classList.toggle('hidden', activePayTab !== 'ewallet');
+    document.getElementById('panel-card').classList.toggle('hidden', activePayTab !== 'card');
+  });
+});
+
+/* ---------------------- kartu debit: format input ---------------------- */
+const cardNumberEl = document.getElementById('cardNumber');
+cardNumberEl.addEventListener('input', () => {
+  let v = cardNumberEl.value.replace(/\D/g,'').slice(0,16);
+  cardNumberEl.value = v.replace(/(.{4})/g,'$1 ').trim();
+});
+const cardExpiryEl = document.getElementById('cardExpiry');
+cardExpiryEl.addEventListener('input', () => {
+  let v = cardExpiryEl.value.replace(/\D/g,'').slice(0,4);
+  if (v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2);
+  cardExpiryEl.value = v;
+});
+const cardCvvEl = document.getElementById('cardCvv');
+cardCvvEl.addEventListener('input', () => { cardCvvEl.value = cardCvvEl.value.replace(/\D/g,'').slice(0,3); });
+
+/* ---------------------- total & pembayaran ---------------------- */
+function updateTotal(){
+  document.getElementById('totalPrice').textContent = selectedNominal ? rupiah(selectedNominal.price) : rupiah(0);
+}
+
+function showNote(msg, type){
+  const note = document.getElementById('formNote');
+  note.textContent = msg;
+  note.className = 'form-note' + (type ? ' ' + type : '');
+}
+
+document.getElementById('payBtn').addEventListener('click', () => {
+  const name = document.getElementById('userName').value.trim();
+  const id = document.getElementById('userId').value.trim();
+
+  if (!name || !id){
+    showNote('Lengkapi Nama dan ID akun game terlebih dahulu.', 'error');
+    return;
+  }
+  if (!selectedNominal){
+    showNote('Pilih nominal top up terlebih dahulu.', 'error');
+    return;
+  }
+  if (activePayTab === 'card'){
+    const num = document.getElementById('cardNumber').value.replace(/\s/g,'');
+    const exp = document.getElementById('cardExpiry').value;
+    const cvv = document.getElementById('cardCvv').value;
+    const cardName = document.getElementById('cardName').value.trim();
+    if (num.length < 16 || exp.length < 5 || cvv.length < 3 || !cardName){
+      showNote('Lengkapi data kartu debit/kredit dengan benar.', 'error');
+      return;
+    }
+  }
+
+  const metode = activePayTab === 'card'
+    ? 'Kartu Debit/Kredit'
+    : EWALLETS.find(w => w.id === selectedEwallet).name;
+
+  showNote(
+    `Pesanan diterima — ${currentGame} · ${selectedNominal.label} untuk ${name} (ID: ${id}) via ${metode}, total ${rupiah(selectedNominal.price)}.`,
+    'success'
+  );
+});
+
+/* ---------------------- admin: kelola harga ---------------------- */
+function renderAdminList(){
+  const adminSelect = document.getElementById('adminGameSelect');
+  const game = adminSelect.value || currentGame;
+  const list = document.getElementById('adminList');
+  list.innerHTML = '';
+
+  getNominals(game).forEach((n, idx) => {
+    const row = document.createElement('div');
+    row.className = 'admin-row';
+    row.innerHTML = `
+      <div class="info"><span class="lname">${n.label}</span><span class="lprice mono">${rupiah(n.price)}</span></div>
+      <button type="button" class="remove" title="Hapus nominal ini">✕</button>
+    `;
+    row.querySelector('.remove').addEventListener('click', () => {
+      if (!priceConfig[game]) priceConfig[game] = JSON.parse(JSON.stringify(getNominals(game)));
+      priceConfig[game].splice(idx, 1);
+      renderAdminList();
+      if (game === currentGame) renderNominals();
+    });
+    list.appendChild(row);
+  });
+}
+
+document.getElementById('adminGameSelect').addEventListener('change', renderAdminList);
+
+document.getElementById('adminAddBtn').addEventListener('click', () => {
+  const game = document.getElementById('adminGameSelect').value;
+  const label = document.getElementById('adminLabel').value.trim();
+  const price = parseInt(document.getElementById('adminPrice').value.replace(/\D/g,''), 10);
+  if (!label || !price) return;
+
+  if (!priceConfig[game]) priceConfig[game] = JSON.parse(JSON.stringify(getNominals(game)));
+  priceConfig[game].push({ label, price });
+  document.getElementById('adminLabel').value = '';
+  document.getElementById('adminPrice').value = '';
+  renderAdminList();
+  if (game === currentGame) renderNominals();
+});
+
+/* ---------------------- marquee harga berjalan ---------------------- */
+function renderMarquee(){
+  const marquee = document.getElementById('marquee');
+  const items = [];
+  GAMES.slice(0, 6).forEach(g => {
+    const n = getNominals(g.name)[0];
+    if (n) items.push(`${g.name} ${n.label}  ${rupiah(n.price)}`);
+  });
+  const loop = [...items, ...items].map(t => `<span><b>●</b> ${t}</span>`).join('');
+  marquee.innerHTML = loop;
+}
+
+/* ---------------------- init ---------------------- */
+renderGameChoices();
+renderNominals();
+renderEwallets();
+renderAdminList();
+renderMarquee();
+
+</script>
+</body>
+</html>
